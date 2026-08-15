@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travis Freeman | Senior Front-End Developer</title>
+    <meta name="description" content="Portfolio of Travis Freeman, Senior Front-End Developer with 7+ years of experience in designing and building responsive web applications in the financial industry.">
+    
+    <!-- Fonts: Google Fonts as fallbacks for the premium typography stack -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- GSAP for micro-animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+    <style>
+        /* ==========================================================================
+           CSS VARIABLES & DESIGN SYSTEM
+           ========================================================================== */
+        :root {
+            /* Obsidian Noir - Dark Mode (Default) */
+            --bg: #0A0A0A;
+            --surface: #121212;
+            --text: #F5F3EF;
+            --muted: #9B9993;
+            --accent: #C6A46C;
+            --border: #292929;
+            --noise-opacity: 0.03;
+
+            /* Typography */
+            --font-hero: 'Canela', 'Playfair Display', serif;
+            --font-heading: 'Satoshi', 'Inter', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+            --font-mono: 'DM Mono', monospace;
+
+            /* Spacing & Layout */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2rem;
+            --space-lg: 4rem;
+            --space-xl: 8rem;
+            --container: 1400px;
+            --nav-height: 80px;
+        }
+
+        /* Quiet Luxury - Light Mode */
+        [data-theme="light"] {
+            --bg: #F9F8F6;
+            --surface: #FFFFFF;
+            --text: #121212;
+            --muted: #6B6A66;
+            --accent: #B89659;
+            --border: #E5E4E0;
+            --noise-opacity: 0.015;
+        }
+
+        /* ==========================================================================
+           RESET & GLOBAL
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: auto; /* Handled by smooth scroll implementation if preferred, standard auto for clean UX */
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.6s ease, color 0.6s ease;
+            cursor: none; /* For custom cursor */
+        }
+
+        /* Noise Texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: var(--noise-opacity);
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            transition: opacity 0.6s ease;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            top: 0; left: 0;
+            width: 12px; height: 12px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
+
+        .cursor.hover {
+            width: 40px; height: 40px;
+            background-color: var(--text);
+            opacity: 0.2;
+        }
+
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .cursor { display: none; }
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        h1 { font-family: var(--font-hero); font-size: clamp(3rem, 8vw, 8rem); letter-spacing: -0.02em; }
+        h2 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: var(--space-md); }
+        h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); margin-bottom: var(--space-xs); }
+        
+        .mono { font-family: var(--font-mono); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+        .accent-text { color: var(--accent); }
+
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; }
+        
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        section { padding: var(--space-xl) 0; }
+
+        /* Buttons & Links */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            background: transparent;
+            color: var(--text);
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* ==========================================================================
+           COMPONENTS
+           ========================================================================== */
+        
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        header.scrolled {
+            background-color: rgba(10, 10, 10, 0.8);
+            border-bottom: 1px solid var(--border);
+        }
+
+        [data-theme="light"] header.scrolled { background-color: rgba(249, 248, 246, 0.8); }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo { font-family: var(--font-hero); font-size: 1.5rem; font-weight: 600; }
+        
+        .nav-links { display: flex; gap: var(--space-md); align-items: center; }
+        .nav-link { position: relative; padding: 0.5rem 0; font-family: var(--font-mono); font-size: 0.85rem;}
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px;
+            background-color: var(--accent); transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .theme-toggle {
+            background: none; border: none; color: var(--text); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+            border-radius: 50%; border: 1px solid var(--border); transition: border-color 0.3s;
+        }
+        .theme-toggle:hover { border-color: var(--accent); }
+
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; padding-top: var(--nav-height); }
+        .hero-content { display: flex; flex-direction: column; gap: var(--space-md); }
+        .hero-intro { font-size: clamp(1.2rem, 2vw, 1.8rem); color: var(--muted); max-width: 800px; line-height: 1.5; font-family: var(--font-heading); }
+        .hero-actions { display: flex; gap: var(--space-sm); margin-top: var(--space-sm); }
+
+        /* About */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xl); }
+        .about-text p { font-size: 1.2rem; margin-bottom: var(--space-sm); color: var(--muted); }
+        .about-text p strong { color: var(--text); font-weight: 500; }
+        
+        .strengths-list { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-lg); }
+        .strength-item { border-top: 1px solid var(--border); padding-top: var(--space-sm); }
+        .strength-item h4 { margin-bottom: 0.5rem; font-family: var(--font-heading); }
+        .strength-item p { font-size: 1rem; color: var(--muted); }
+
+        /* Experience */
+        .timeline { display: flex; flex-direction: column; gap: var(--space-lg); }
+        .timeline-item {
+            display: grid; grid-template-columns: 300px 1fr; gap: var(--space-lg);
+            padding-top: var(--space-md); border-top: 1px solid var(--border);
+        }
+        .timeline-meta { display: flex; flex-direction: column; gap: 0.5rem; }
+        .timeline-content h3 { font-size: 2rem; }
+        .timeline-content h4 { color: var(--muted); font-size: 1.2rem; margin-bottom: var(--space-sm); font-family: var(--font-body); }
+        .timeline-content ul { display: flex; flex-direction: column; gap: var(--space-xs); color: var(--muted); }
+        .timeline-content li { display: flex; gap: 1rem; align-items: baseline; }
+        .timeline-content li::before { content: '0' counter(list-counter); counter-increment: list-counter; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+        .timeline-content { counter-reset: list-counter; }
+
+        /* Projects */
+        .projects-grid { display: flex; flex-direction: column; gap: var(--space-xl); }
+        .project-card { position: relative; border-bottom: 1px solid var(--border); padding-bottom: var(--space-md); }
+        .project-img-wrapper {
+            width: 100%; height: 60vh; overflow: hidden; margin-bottom: var(--space-md);
+            background-color: var(--surface);
+        }
+        .project-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .project-card:hover .project-img-wrapper img { transform: scale(1.05); }
+        .project-info { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--space-md); }
+        
+        /* Skills & Education */
+        .skills-grid, .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-lg); }
+        .skill-category h3 { border-bottom: 1px solid var(--border); padding-bottom: var(--space-xs); margin-bottom: var(--space-sm); font-size: 1.2rem; }
+        .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .skill-tag { border: 1px solid var(--border); padding: 0.3rem 0.8rem; border-radius: 4px; font-size: 0.9rem; color: var(--muted); }
+
+        .edu-item { display: flex; flex-direction: column; gap: 0.5rem; }
+        .edu-item h4 { font-size: 1.2rem; color: var(--text); }
+        
+        /* Contact & Footer */
+        .contact { text-align: center; border-top: 1px solid var(--border); }
+        .contact h2 { font-size: clamp(3rem, 6vw, 6rem); font-family: var(--font-hero); margin-bottom: var(--space-md); }
+        .contact-links { display: flex; justify-content: center; gap: var(--space-md); flex-wrap: wrap; margin-top: var(--space-lg); }
+        
+        footer { padding: var(--space-md) 0; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.9rem; }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .timeline-item { grid-template-columns: 1fr; gap: var(--space-sm); }
+            .project-img-wrapper { height: 40vh; }
+        }
+
+        @media (max-width: 768px) {
+            :root { --space-xl: 4rem; --space-lg: 3rem; }
+            .nav-links { display: none; /* In a full build, add mobile menu toggle here */ }
+            .project-info { grid-template-columns: 1fr; }
+        }
+
+        /* Utilities */
+        .fade-up { opacity: 0; transform: translateY(30px); }
+    </style>
+</head>
+<body>
+
+    <div class="cursor" id="cursor"></div>
+
+    <!-- Navigation -->
+    <header id="header">
+        <div class="container nav-inner">
+            <a href="#" class="logo magnetic" aria-label="Home">TRAVIS.</a>
+            <nav class="nav-links">
+                <a href="#about" class="nav-link magnetic">About</a>
+                <a href="#experience" class="nav-link magnetic">Experience</a>
+                <a href="#projects" class="nav-link magnetic">Work</a>
+                <a href="#skills" class="nav-link magnetic">Expertise</a>
+                <a href="#contact" class="nav-link magnetic">Contact</a>
+            </nav>
+            <button class="theme-toggle magnetic" id="theme-toggle" aria-label="Toggle Dark/Light Mode">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="theme-icon">
+                    <!-- Default to Sun for Dark Mode to suggest switching to Light -->
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <div class="mono fade-up-hero">Senior Front-End Developer</div>
+                <h1 class="fade-up-hero">TRAVIS <br>FREEMAN</h1>
+                <p class="hero-intro fade-up-hero">
+                    7+ years of experience designing and building responsive, high-converting digital interfaces in the financial industry. Merging deep UX psychology with flawless code execution.
+                </p>
+                <div class="hero-actions fade-up-hero">
+                    <a href="#projects" class="btn magnetic">View Selected Work</a>
+                    <a href="#contact" class="btn magnetic" style="border-color: transparent;">Let's Talk →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="container">
+            <div class="mono" style="margin-bottom: var(--space-md);">01 — About & Strengths</div>
+            <div class="about-grid">
+                <div class="about-text fade-up">
+                    <h2>Driven by design, <br>built on precision.</h2>
+                    <p>As a <strong>Senior Front-End Developer</strong>, I specialize in crafting cross-browser compatible user interfaces utilizing advanced JavaScript and foundational web technologies.</p>
+                    <p>I possess extensive knowledge of UX and User psychology, focusing on how intuitive design directly impacts business metrics. My background in software engineering and UI/UX specialization allows me to bridge the gap between creative vision and robust technical implementation.</p>
+                </div>
+                
+                <div class="strengths-list fade-up">
+                    <div class="strength-item">
+                        <h4>Result-oriented</h4>
+                        <p>Many confuse progress with moving in the right direction. I always ensure the team is on the optimal path to meet business objectives, recently boosting conversion rates by 80% through targeted code and design improvements.</p>
+                    </div>
+                    <div class="strength-item">
+                        <h4>Collaborative Leadership</h4>
+                        <p>Always keen to share knowledge, teach, and learn. Experienced in supervising and mentoring front-end teams (up to 15 associates), driving cross-functional collaboration for high-quality end products.</p>
+                    </div>
+                    <div class="strength-item">
+                        <h4>Project Prioritization</h4>
+                        <p>Before starting new projects, I facilitate team alignment on task prioritization and deadlines to ensure prompt delivery without compromising the premium quality of the code.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="container">
+            <div class="mono" style="margin-bottom: var(--space-md);">02 — Experience</div>
+            <div class="timeline">
+                
+                <div class="timeline-item fade-up">
+                    <div class="timeline-meta">
+                        <span class="mono">2019 — Present</span>
+                        <span class="mono" style="color: var(--text);">New York City, NY</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Bank of America</h3>
+                        <h4>Senior Front-End Developer</h4>
+                        <ul>
+                            <li>Supervising and mentoring the front-end team (15 people).</li>
+                            <li>Utilizing advanced JavaScript to create cross-browser compatible, highly secure user interfaces.</li>
+                            <li>Designed a new, interactive landing page utilizing HTML, XHTML, and CSS, achieving an exceptional 5.5/6 user score.</li>
+                            <li>Collaborated closely with web designers to develop interfaces and prototypes for a web-based internal financial manager system.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item fade-up">
+                    <div class="timeline-meta">
+                        <span class="mono">2014 — 2019</span>
+                        <span class="mono" style="color: var(--text);">New York City, NY</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Western Union</h3>
+                        <h4>Senior Front-End Developer</h4>
+                        <ul>
+                            <li>Supervised 15 front-end associates, ensuring adherence to strict company guidelines and development standards.</li>
+                            <li>Implemented robust JavaScript form validations, ensuring precise data acceptance before server submission.</li>
+                            <li>Boosted website conversion rates by 80% through strategic UX and layout redesigns.</li>
+                            <li>Engineered layouts using CSS backgrounds, positioning, text properties, pseudo-elements, and behaviors.</li>
+                            <li>Maintained seamless communication with back-end developers to resolve complex front-end integration issues.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Projects / Selected Work -->
+        <section id="projects" class="container">
+            <div class="mono" style="margin-bottom: var(--space-md);">03 — Selected Work</div>
+            <div class="projects-grid">
+                
+                <div class="project-card fade-up">
+                    <div class="project-img-wrapper magnetic-image">
+                        <!-- Placeholder tailored for Bank of America Landing Page achievement -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop" alt="Financial Dashboard Interface" loading="lazy">
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <h3>Internal Financial Manager</h3>
+                            <div class="mono">Bank of America • UI/UX Prototype</div>
+                        </div>
+                        <a href="#" class="btn magnetic">View Details</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-up">
+                    <div class="project-img-wrapper magnetic-image">
+                        <!-- Placeholder for UC Berkeley Redesign -->
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="Educational Platform Redesign" loading="lazy">
+                    </div>
+                    <div class="project-info">
+                        <div>
+                            <h3>UC Berkeley Web Redesign</h3>
+                            <div class="mono">University Project • Conversion Optimization</div>
+                        </div>
+                        <a href="#" class="btn magnetic">View Details</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="container">
+            <div class="mono" style="margin-bottom: var(--space-md);">04 — Expertise</div>
+            <div class="skills-grid fade-up">
+                
+                <div class="skill-category">
+                    <h3>Core Technologies</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag">JavaScript (ES6+)</span>
+                        <span class="skill-tag">HTML5 / XHTML</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">PHP</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Frameworks & Libraries</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">React Redux</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">jQuery</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>UX / UI & Optimization</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag">Design Mockups</span>
+                        <span class="skill-tag">Wireframing</span>
+                        <span class="skill-tag">SEO</span>
+                        <span class="skill-tag">Performance Testing</span>
+                        <span class="skill-tag">User Psychology</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Methodologies & Tools</h3>
+                    <div class="skill-list">
+                        <span class="skill-tag">Agile (Scrum)</span>
+                        <span class="skill-tag">GIT</span>
+                        <span class="skill-tag">API Integration</span>
+                        <span class="skill-tag">Team Mentorship</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Education & Certifications -->
+        <section class="container" style="padding-top: 0;">
+            <div class="mono" style="margin-bottom: var(--space-md);">05 — Education & Certifications</div>
+            <div class="edu-grid fade-up">
+                
+                <div class="edu-item">
+                    <span class="mono">2012</span>
+                    <h4>Certified Web Professional - Web Developer</h4>
+                    <p class="mono" style="color: var(--muted);">International Webmasters Association</p>
+                </div>
+
+                <div class="edu-item">
+                    <span class="mono">2009 — 2010 • Santa Clarita, CA</span>
+                    <h4>UX/UI Specialisation (GPA: 4.0/4.0)</h4>
+                    <p class="mono" style="color: var(--muted);">California Institute of the Arts</p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--muted);">Focused deep dive into User psychology and behavior.</p>
+                </div>
+
+                <div class="edu-item">
+                    <span class="mono">2005 — 2009 • Berkeley, CA</span>
+                    <h4>B.S. Software Engineering (GPA: 3.7/4.0)</h4>
+                    <p class="mono" style="color: var(--muted);">UC Berkeley</p>
+                    <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--muted);">Major focus on Web Development. Key contributor to the Berkeley website redesign. Member of Berkeley football team (15+ match victories).</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact container">
+            <div class="mono fade-up" style="margin-bottom: var(--space-sm);">Have a project in mind?</div>
+            <h2 class="fade-up">Let's create something<br><span class="accent-text">meaningful.</span></h2>
+            
+            <div class="contact-links fade-up">
+                <a href="mailto:travis.freeman@gmail.com" class="btn magnetic">travis.freeman@gmail.com</a>
+                <a href="tel:+18368813699" class="btn magnetic">+1-836-881-3699</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn magnetic">LinkedIn</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="container">
+        <div>&copy; <span id="year"></span> Travis Freeman.</div>
+        <div class="mono">Senior Front-End Developer</div>
+        <a href="#home" class="mono magnetic" style="color: var(--text);">Back to Top ↑</a>
+    </footer>
+
+    <!-- ==========================================================================
+         JAVASCRIPT
+         ========================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Theme Toggle Logic
+            const themeToggle = document.getElementById('theme-toggle');
+            const htmlEl = document.documentElement;
+            const themeIcon = document.getElementById('theme-icon');
+
+            const setIcon = (theme) => {
+                if (theme === 'dark') {
+                    // Show Sun (suggesting switch to light)
+                    themeIcon.innerHTML = `
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    `;
+                } else {
+                    // Show Moon (suggesting switch to dark)
+                    themeIcon.innerHTML = `
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    `;
+                }
+            };
+
+            // Check LocalStorage or System Pref
+            const savedTheme = localStorage.getItem('theme');
+            const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme) {
+                htmlEl.setAttribute('data-theme', savedTheme);
+                setIcon(savedTheme);
+            } else if (!systemPrefersDark) {
+                htmlEl.setAttribute('data-theme', 'light');
+                setIcon('light');
+            }
+
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = htmlEl.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                htmlEl.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                setIcon(newTheme);
+            });
+
+            // 2. Custom Cursor
+            const cursor = document.getElementById('cursor');
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+            if (!isTouchDevice) {
+                document.addEventListener('mousemove', (e) => {
+                    cursor.style.left = e.clientX + 'px';
+                    cursor.style.top = e.clientY + 'px';
+                });
+
+                const interactables = document.querySelectorAll('a, button, .magnetic-image');
+                interactables.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+                });
+            }
+
+            // 3. Magnetic Buttons (Desktop Only)
+            if (!isTouchDevice) {
+                const magnetics = document.querySelectorAll('.magnetic');
+                magnetics.forEach(btn => {
+                    btn.addEventListener('mousemove', (e) => {
+                        const rect = btn.getBoundingClientRect();
+                        const x = e.clientX - rect.left - rect.width / 2;
+                        const y = e.clientY - rect.top - rect.height / 2;
+                        
+                        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+                    });
+
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.transform = 'translate(0px, 0px)';
+                        btn.style.transition = 'transform 0.3s ease';
+                    });
+                    
+                    btn.addEventListener('mouseenter', () => {
+                        btn.style.transition = 'none';
+                    });
+                });
+            }
+
+            // 4. Header Scroll State
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 5. Smooth Scroll for Anchor Links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80, // Adjust for fixed header
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // 6. Set Current Year in Footer
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 7. GSAP Animations
+            // Ensure respect for prefers-reduced-motion
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion) {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // Hero Entrance
+                gsap.from(".fade-up-hero", {
+                    y: 40,
+                    opacity: 0,
+                    duration: 1,
+                    stagger: 0.15,
+                    ease: "power3.out",
+                    delay: 0.2
+                });
+
+                // Scroll Reveals
+                const fadeUpElements = document.querySelectorAll(".fade-up");
+                fadeUpElements.forEach(el => {
+                    gsap.to(el, {
+                        scrollTrigger: {
+                            trigger: el,
+                            start: "top 85%",
+                            toggleActions: "play none none none"
+                        },
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.8,
+                        ease: "power2.out"
+                    });
+                });
+            } else {
+                // Fallback for reduced motion or missing GSAP
+                document.querySelectorAll('.fade-up').forEach(el => {
+                    el.style.opacity = 1;
+                    el.style.transform = 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
